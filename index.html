@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Il Veneciano — Osteria &amp; Cocina Italiana</title>
+    <link rel="icon" type="image/png" href="./assets/icono.jpg" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN + Configuración de marca -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        canvas: "#f4ede2",
+                        surface: "#fbf7f0",
+                        osteria: {
+                            dark: "#18110f",
+                            elevated: "#241916"
+                        },
+                        barolo: {
+                            DEFAULT: "#8b261d",
+                            hover: "#6c1b14"
+                        },
+                        gold: "#c9974c",
+                        olive: {
+                            DEFAULT: "#38523e",
+                            tint: "#e5ece6"
+                        },
+                        ink: {
+                            DEFAULT: "#1c1412",
+                            muted: "#5b4e48",
+                            light: "#f7f1e6",
+                            lightMuted: "#cbbba6"
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Cormorant Garamond"', "Georgia", "serif"],
+                        body: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"]
+                    },
+                    boxShadow: {
+                        card: "0 12px 30px rgba(24, 17, 15, 0.08)",
+                        modal: "0 24px 60px rgba(24, 17, 15, 0.28)",
+                        barolo: "0 10px 24px rgba(139, 38, 29, 0.25)"
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Lucide Icons + AOS + JS del sitio -->
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body class="bg-canvas text-ink font-body leading-relaxed overflow-x-hidden antialiased selection:bg-barolo selection:text-ink-light [background-image:radial-gradient(circle_at_15%_10%,rgba(201,151,76,0.12),transparent_42%),radial-gradient(circle_at_88%_24%,rgba(139,38,29,0.08),transparent_45%)]">
+
+    <!-- Header oscuro tipo Osteria Italiana -->
+    <header id="inicio" class="sticky top-0 z-50 bg-osteria-dark/95 backdrop-blur-md text-ink-light border-b border-gold/35">
+        <div class="max-w-[1140px] mx-auto px-5 min-h-[78px] flex items-center justify-between gap-4">
+            <a href="#inicio" aria-label="Il Veneciano inicio" class="shrink-0">
+                <img
+                    src="./assets/il_veneciano-logo-.png"
+                    alt="Il Veneciano"
+                    class="h-11 w-auto object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
+                />
+            </a>
+
+            <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-9">
+                <a href="#esencia" class="text-ink-lightMuted hover:text-gold text-sm font-medium tracking-wider transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 hover:after:w-full">
+                    Esencia
+                </a>
+                <a href="#carta" class="text-ink-lightMuted hover:text-gold text-sm font-medium tracking-wider transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 hover:after:w-full">
+                    Carta
+                </a>
+                <a href="#visitanos" class="text-ink-lightMuted hover:text-gold text-sm font-medium tracking-wider transition-colors relative py-1 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-gold after:transition-all after:duration-300 hover:after:w-full">
+                    Visítanos
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button
+                    type="button"
+                    class="open-reserva-btn inline-flex items-center justify-center gap-2 rounded-full bg-barolo hover:bg-barolo-hover text-[#fff8f2] border border-gold/45 hover:border-gold px-5 py-2 text-xs sm:text-sm font-semibold tracking-wide shadow-barolo transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                >
+                    Reservar mesa
+                </button>
+                <button
+                    type="button"
+                    id="menuToggle"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu"
+                    class="md:hidden grid place-items-center w-10 h-10 rounded-full border border-gold/35 bg-osteria-elevated text-ink-light cursor-pointer"
+                >
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobileMenu" hidden class="md:hidden flex flex-col gap-4 px-6 pt-4 pb-7 bg-osteria-dark border-b border-gold/35">
+            <a href="#esencia" class="text-ink-light font-semibold text-base hover:text-gold transition-colors">Esencia</a>
+            <a href="#carta" class="text-ink-light font-semibold text-base hover:text-gold transition-colors">Carta</a>
+            <a href="#visitanos" class="text-ink-light font-semibold text-base hover:text-gold transition-colors">Visítanos</a>
+            <button
+                type="button"
+                class="open-reserva-btn w-full inline-flex items-center justify-center rounded-full bg-barolo hover:bg-barolo-hover text-[#fff8f2] border border-gold/45 px-6 py-3 text-sm font-semibold shadow-barolo transition-all cursor-pointer"
+            >
+                Reservar mesa
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="relative py-16 md:py-20 border-b border-ink/15 overflow-hidden">
+            <img
+                src="./assets/hero_left.png"
+                alt=""
+                aria-hidden="true"
+                class="pointer-events-none select-none opacity-80 w-24 sm:w-28 absolute bottom-[6%] left-[1%] rotate-12 z-0"
+            />
+            <img
+                src="./assets/hero_right.png"
+                alt=""
+                aria-hidden="true"
+                class="pointer-events-none select-none opacity-80 w-28 sm:w-32 absolute top-[8%] right-[2%] -rotate-12 z-0"
+            />
+
+            <div class="relative z-10 max-w-[1140px] mx-auto px-5 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 items-center">
+                <div data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold tracking-[0.18em] uppercase text-barolo mb-2.5">
+                        Osteria · Tradizione Veneziana
+                    </span>
+                    <h1 class="font-display font-semibold tracking-tight text-ink text-5xl sm:text-6xl lg:text-[4.3rem] leading-[1.08] mb-4">
+                        ¡Pasión por la cocina italiana!
+                    </h1>
+                    <p class="text-ink-muted text-base sm:text-lg max-w-[52ch] mb-7">
+                        Recetas de familia, pastas hechas a mano cada mañana e ingredientes de estación
+                        servidos en un espacio cálido y cercano.
+                    </p>
+                    <div class="flex flex-wrap gap-3.5">
+                        <button
+                            type="button"
+                            id="reservaBtn"
+                            class="open-reserva-btn inline-flex items-center justify-center gap-2 rounded-full bg-barolo hover:bg-barolo-hover text-[#fff8f2] border border-gold/45 hover:border-gold px-7 py-3.5 text-sm font-semibold tracking-wide shadow-barolo transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                        >
+                            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                            Reserva ahora
+                        </button>
+                        <a
+                            href="#carta"
+                            class="inline-flex items-center justify-center rounded-full bg-surface/70 hover:bg-surface text-ink hover:text-barolo border border-ink/15 hover:border-barolo px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-200 hover:-translate-y-0.5"
+                        >
+                            Ver la carta
+                        </a>
+                    </div>
+                </div>
+
+                <div class="relative grid place-items-center" data-aos="zoom-in" data-aos-delay="100">
+                    <div
+                        aria-hidden="true"
+                        class="absolute w-[min(400px,86vw)] aspect-square rounded-full border border-gold/35 [background:radial-gradient(circle_at_35%_35%,rgba(201,151,76,0.28),rgba(139,38,29,0.14))] z-0"
+                    ></div>
+                    <img
+                        src="./assets/caponata.jpg"
+                        alt="Caponata italiana artesanal servida en plato"
+                        class="relative z-10 w-[min(350px,78vw)] aspect-square object-cover rounded-full border-[6px] border-surface ring-1 ring-gold/40 shadow-modal"
+                    />
+                </div>
+            </div>
+        </section>
+
+        <!-- Pilares / Features -->
+        <section id="esencia" class="py-16 md:py-20">
+            <div class="max-w-[1140px] mx-auto px-5">
+                <div class="text-center max-w-[600px] mx-auto mb-11" data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold tracking-[0.18em] uppercase text-barolo mb-2">
+                        Nuestra filosofía
+                    </span>
+                    <h2 class="font-display font-semibold tracking-tight text-ink text-4xl sm:text-5xl leading-[1.12]">
+                        Tres pilares en cada mesa
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                    <article
+                        class="group bg-surface border border-ink/15 hover:border-gold rounded-2xl overflow-hidden shadow-card transition-all duration-300 hover:-translate-y-1.5"
+                        data-aos="fade-up"
+                        data-aos-delay="50"
+                    >
+                        <div class="overflow-hidden">
+                            <img
+                                src="./assets/image1.jpg"
+                                alt="Preparación artesanal de plato italiano"
+                                class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-semibold text-2xl text-ink mb-2">Esencia artesanal</h3>
+                            <p class="text-ink-muted text-sm leading-relaxed">
+                                Descubre nuestra experiencia italiana artesanal. Sabores únicos en cada plato
+                                en un ambiente familiar y acogedor.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group bg-surface border border-ink/15 hover:border-gold rounded-2xl overflow-hidden shadow-card transition-all duration-300 hover:-translate-y-1.5"
+                        data-aos="fade-up"
+                        data-aos-delay="150"
+                    >
+                        <div class="overflow-hidden">
+                            <img
+                                src="./assets/imagenresto.jpg"
+                                alt="Salón y cocina tradicional de Il Veneciano"
+                                class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-semibold text-2xl text-ink mb-2">Sabor tradicional</h3>
+                            <p class="text-ink-muted text-sm leading-relaxed">
+                                Sabores tradicionales que cuentan historias, ingredientes cuidadosamente
+                                seleccionados. Sumérgete en la auténtica cocina italiana.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article
+                        class="group bg-surface border border-ink/15 hover:border-gold rounded-2xl overflow-hidden shadow-card transition-all duration-300 hover:-translate-y-1.5"
+                        data-aos="fade-up"
+                        data-aos-delay="250"
+                    >
+                        <div class="overflow-hidden">
+                            <img
+                                src="./assets/image3.jpg"
+                                alt="Ingredientes frescos de temporada"
+                                class="w-full aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                            />
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-display font-semibold text-2xl text-ink mb-2">Ingredientes frescos</h3>
+                            <p class="text-ink-muted text-sm leading-relaxed">
+                                Disfruta de la calidad y frescura de ingredientes en cada elección culinaria
+                                de nuestro restaurante. Calidad artesanal y frescura en cada plato.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carta interactiva -->
+        <section id="carta" class="py-16 md:py-20">
+            <div class="max-w-[1140px] mx-auto px-5">
+                <div class="text-center max-w-[600px] mx-auto mb-10" data-aos="fade-up">
+                    <span class="inline-block text-xs font-bold tracking-[0.18em] uppercase text-barolo mb-2">
+                        La carta
+                    </span>
+                    <h2 class="font-display font-semibold tracking-tight text-ink text-4xl sm:text-5xl leading-[1.12]">
+                        Sabores que vuelven
+                    </h2>
+                    <p class="text-ink-muted mt-2.5 text-sm sm:text-base">
+                        Elegí una categoría para explorar nuestros platos destacados del día.
+                    </p>
+                </div>
+
+                <!-- Pestañas -->
+                <div role="tablist" aria-label="Categorías de la carta" class="flex flex-wrap justify-center gap-2.5 mb-8" data-aos="fade-up">
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        data-tab="antipasti"
+                        class="tab-btn rounded-full px-5 py-2.5 text-sm font-semibold border transition-all duration-200 cursor-pointer bg-osteria-dark text-gold border-gold"
+                    >
+                        Antipasti
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-tab="pastas"
+                        class="tab-btn rounded-full px-5 py-2.5 text-sm font-semibold border transition-all duration-200 cursor-pointer bg-surface text-ink border-ink/15 hover:border-barolo"
+                    >
+                        Pastas &amp; Risotti
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        data-tab="dolci"
+                        class="tab-btn rounded-full px-5 py-2.5 text-sm font-semibold border transition-all duration-200 cursor-pointer bg-surface text-ink border-ink/15 hover:border-barolo"
+                    >
+                        Dolci &amp; Vini
+                    </button>
+                </div>
+
+                <!-- Panel dinámico de platos -->
+                <div
+                    id="menuPanel"
+                    role="tabpanel"
+                    class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-surface border border-ink/15 rounded-3xl p-5 sm:p-8 shadow-card"
+                    data-aos="fade-up"
+                >
+                    <!-- Se renderiza desde script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Visítanos / Información práctica -->
+        <section id="visitanos" class="py-16 md:py-20">
+            <div class="max-w-[1140px] mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-surface border border-ink/15 border-t-[3px] border-t-barolo rounded-2xl p-7 shadow-card" data-aos="fade-up">
+                    <i data-lucide="clock" class="w-6 h-6 text-barolo mb-3"></i>
+                    <h3 class="font-display font-semibold text-2xl text-ink mb-2">Horarios</h3>
+                    <p class="text-ink-muted text-sm leading-relaxed">
+                        Martes a Domingo<br />
+                        Mediodía: 12:30 – 15:30<br />
+                        Noche: 20:00 – 23:30
+                    </p>
+                </div>
+
+                <div class="bg-surface border border-ink/15 border-t-[3px] border-t-barolo rounded-2xl p-7 shadow-card" data-aos="fade-up" data-aos-delay="100">
+                    <i data-lucide="map-pin" class="w-6 h-6 text-barolo mb-3"></i>
+                    <h3 class="font-display font-semibold text-2xl text-ink mb-2">Ubicación</h3>
+                    <p class="text-ink-muted text-sm leading-relaxed">
+                        Av. del Libertador 4820<br />
+                        Buenos Aires, Argentina<br />
+                        Reservas sugeridas los fines de semana
+                    </p>
+                </div>
+
+                <div class="bg-surface border border-ink/15 border-t-[3px] border-t-barolo rounded-2xl p-7 shadow-card" data-aos="fade-up" data-aos-delay="200">
+                    <i data-lucide="utensils" class="w-6 h-6 text-barolo mb-3"></i>
+                    <h3 class="font-display font-semibold text-2xl text-ink mb-2">Eventos &amp; Mesas</h3>
+                    <p class="text-ink-muted text-sm leading-relaxed">
+                        Opciones vegetarianas y sin TACC.<br />
+                        Consultanos por celebraciones privadas.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer compacto de trattoria -->
+    <footer class="relative mt-8 py-6 bg-osteria-dark text-ink-light border-t border-gold/35 overflow-hidden">
+        <div
+            aria-hidden="true"
+            class="absolute inset-0 [background:radial-gradient(circle_at_80%_20%,rgba(201,151,76,0.12),transparent_55%)] z-0"
+        ></div>
+
+        <div class="relative z-10 max-w-[1140px] mx-auto px-5 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 items-center text-center md:text-left">
+            <!-- Izquierda: logo y frase corta -->
+            <div class="flex flex-col items-center md:items-start">
+                <img src="./assets/footer-removebg-preview.png" alt="Logo Il Veneciano" class="h-8 w-auto mb-1" />
+                <p class="text-ink-lightMuted text-xs">Cocina italiana artesanal con alma de osteria.</p>
+            </div>
+
+            <!-- Centro: desarrolladora centrada -->
+            <div class="text-center text-xs text-ink-lightMuted space-y-0.5">
+                <p>Todos los derechos reservados · Solange Blanc</p>
+                <p class="text-[11px] opacity-80">Copyright 2023–2026 || Il Veneciano</p>
+            </div>
+
+            <!-- Derecha: navegación compacta + queso con margen simétrico -->
+            <div class="flex items-center justify-center md:justify-end gap-4">
+                <ul class="flex flex-wrap justify-center md:justify-end items-center gap-x-3.5 gap-y-1 text-xs">
+                    <li><a href="#inicio" class="text-ink-lightMuted hover:text-gold transition-colors">Inicio</a></li>
+                    <li><a href="#esencia" class="text-ink-lightMuted hover:text-gold transition-colors">Esencia</a></li>
+                    <li><a href="#carta" class="text-ink-lightMuted hover:text-gold transition-colors">Carta</a></li>
+                    <li>
+                        <button type="button" class="open-reserva-btn text-ink-lightMuted hover:text-gold transition-colors cursor-pointer">
+                            Reservar mesa
+                        </button>
+                    </li>
+                </ul>
+                <img
+                    src="./assets/cheese_footer.png"
+                    alt=""
+                    aria-hidden="true"
+                    class="pointer-events-none select-none w-12 sm:w-14 shrink-0 opacity-75"
+                />
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Reserva -->
+    <div
+        id="reservaModal"
+        hidden
+        class="fixed inset-0 z-[100] p-4 bg-[#120c0a]/75 backdrop-blur-sm place-items-center [&:not([hidden])]:grid"
+    >
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalTitle"
+            class="relative w-full max-w-[500px] bg-osteria-dark text-ink-light border border-gold/35 rounded-3xl p-7 sm:p-8 shadow-modal"
+        >
+            <button
+                type="button"
+                id="closeModalBtn"
+                aria-label="Cerrar ventana"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full border border-gold/35 bg-osteria-elevated text-ink-light hover:border-gold grid place-items-center cursor-pointer transition-colors"
+            >
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <span class="inline-block text-xs font-bold tracking-[0.18em] uppercase text-gold mb-1.5">
+                Reservas
+            </span>
+            <h2 id="modalTitle" class="font-display font-semibold text-3xl sm:text-4xl leading-tight">
+                Reservá tu mesa
+            </h2>
+            <p class="text-ink-lightMuted text-sm mt-1.5 mb-6">
+                Completá los datos y te confirmamos al instante.
+            </p>
+
+            <form id="reservaForm" class="flex flex-col gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="flex flex-col gap-1.5 text-xs font-semibold text-ink-lightMuted">
+                        Nombre y apellido
+                        <input
+                            type="text"
+                            name="nombre"
+                            required
+                            placeholder="Ej. Valentina Rossi"
+                            class="px-3.5 py-2.5 rounded-xl border border-gold/30 bg-osteria-elevated text-ink-light text-sm focus:outline-none focus:border-gold"
+                        />
+                    </label>
+                    <label class="flex flex-col gap-1.5 text-xs font-semibold text-ink-lightMuted">
+                        Personas
+                        <select
+                            name="personas"
+                            required
+                            class="px-3.5 py-2.5 rounded-xl border border-gold/30 bg-osteria-elevated text-ink-light text-sm focus:outline-none focus:border-gold"
+                        >
+                            <option value="2 personas">2 personas</option>
+                            <option value="3 personas">3 personas</option>
+                            <option value="4 personas">4 personas</option>
+                            <option value="6 personas">6 personas</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="flex flex-col gap-1.5 text-xs font-semibold text-ink-lightMuted">
+                        Fecha
+                        <input
+                            type="date"
+                            name="fecha"
+                            id="fechaInput"
+                            required
+                            class="px-3.5 py-2.5 rounded-xl border border-gold/30 bg-osteria-elevated text-ink-light text-sm focus:outline-none focus:border-gold"
+                        />
+                    </label>
+                    <label class="flex flex-col gap-1.5 text-xs font-semibold text-ink-lightMuted">
+                        Turno
+                        <select
+                            name="turno"
+                            required
+                            class="px-3.5 py-2.5 rounded-xl border border-gold/30 bg-osteria-elevated text-ink-light text-sm focus:outline-none focus:border-gold"
+                        >
+                            <option value="Mediodía (13:00)">Mediodía (13:00)</option>
+                            <option value="Noche (20:30)">Noche (20:30)</option>
+                            <option value="Noche (21:30)">Noche (21:30)</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5 text-xs font-semibold text-ink-lightMuted">
+                    Preferencias o celiaquía (opcional)
+                    <input
+                        type="text"
+                        name="notas"
+                        placeholder="Mesa tranquila, sin TACC..."
+                        class="px-3.5 py-2.5 rounded-xl border border-gold/30 bg-osteria-elevated text-ink-light text-sm focus:outline-none focus:border-gold"
+                    />
+                </label>
+
+                <button
+                    type="submit"
+                    class="w-full mt-1 inline-flex items-center justify-center rounded-full bg-barolo hover:bg-barolo-hover text-[#fff8f2] border border-gold/45 hover:border-gold px-6 py-3 text-sm font-semibold shadow-barolo transition-all cursor-pointer"
+                >
+                    Confirmar reserva
+                </button>
+            </form>
+
+            <div id="reservaConfirmation" hidden class="text-center py-4">
+                <i data-lucide="check-circle-2" class="w-12 h-12 text-gold mx-auto mb-3"></i>
+                <h3 class="font-display font-semibold text-2xl">¡Reserva registrada!</h3>
+                <p id="confirmationText" class="text-ink-lightMuted text-sm mt-2 mb-6"></p>
+                <button
+                    type="button"
+                    id="newReservaBtn"
+                    class="inline-flex items-center justify-center rounded-full bg-surface text-ink hover:text-barolo px-6 py-2.5 text-sm font-semibold transition-colors cursor-pointer"
+                >
+                    Hacer otra reserva
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
